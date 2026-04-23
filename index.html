@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern TodoList</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="card">
+        <header class="card-header">
+          <div class="header-main">
+            <div>
+              <h1>Todo List</h1>
+              <p>记录今天要完成的事情</p>
+            </div>
+            <button id="theme-toggle" type="button" class="icon-btn" aria-label="切换主题">
+              🌙 深色
+            </button>
+          </div>
+        </header>
+
+        <section class="progress-section" aria-label="任务完成进度">
+          <div class="progress-track">
+            <div
+              id="progress-fill"
+              class="progress-fill"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            ></div>
+          </div>
+          <p id="progress-text" class="progress-text">
+            还没有待办，添加一个开始吧
+          </p>
+        </section>
+
+        <form id="todo-form" class="todo-form">
+          <div class="input-row">
+            <input
+              id="todo-input"
+              type="text"
+              placeholder="输入待办事项..."
+              autocomplete="off"
+              maxlength="120"
+              required
+            />
+            <button type="submit">添加</button>
+          </div>
+          <div class="meta-row">
+            <label class="meta-field">
+              <span>截止日期</span>
+              <input id="todo-date" type="date" />
+            </label>
+            <label class="meta-field">
+              <span>颜色标记</span>
+              <select id="todo-color">
+                <option value="blue">蓝色</option>
+                <option value="green">绿色</option>
+                <option value="orange">橙色</option>
+                <option value="purple">紫色</option>
+                <option value="pink">粉色</option>
+              </select>
+            </label>
+          </div>
+        </form>
+
+        <div id="filter-bar" class="filter-bar" aria-label="待办筛选">
+          <button type="button" class="filter-btn is-active" data-filter="all">全部</button>
+          <button type="button" class="filter-btn" data-filter="todo">未开始</button>
+          <button type="button" class="filter-btn" data-filter="in-progress">进行中</button>
+          <button type="button" class="filter-btn" data-filter="completed">已完成</button>
+        </div>
+
+        <div class="toolbar">
+          <span id="task-counter">总任务：0 | 未开始：0 | 进行中：0 | 已完成：0</span>
+          <button id="clear-completed" type="button" class="ghost-btn">
+            清空已完成
+          </button>
+        </div>
+
+        <ul id="todo-list" class="todo-list"></ul>
+
+        <button id="clear-all" type="button" class="danger-btn">清空全部</button>
+      </section>
+    </main>
+    <div id="celebrate-toast" class="celebrate-toast" role="status" aria-live="polite"></div>
+
+    <template id="todo-item-template">
+      <li class="todo-item">
+        <label class="todo-check">
+          <input type="checkbox" />
+          <span class="checkmark"></span>
+        </label>
+        <span class="status-dot" aria-hidden="true"></span>
+        <div class="todo-content">
+          <div class="todo-main-line">
+            <span class="todo-text"></span>
+            <span class="status-badge"></span>
+          </div>
+          <span class="todo-date"></span>
+        </div>
+        <button class="status-btn" type="button" aria-label="切换进行中状态">进行中</button>
+        <button class="delete-btn" type="button" aria-label="删除任务">删除</button>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
